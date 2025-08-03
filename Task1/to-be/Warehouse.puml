@@ -1,0 +1,11 @@
+@startuml
+
+title Работа с ТМЦ
+
+actor "Сотрудник склада" as employee
+database "1C: Тоговля и склад" as 1c
+
+employee --> 1c: учет ТМЦ
+note left of 1c : шифрование\nRBAC
+
+@enduml

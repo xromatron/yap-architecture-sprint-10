@@ -1,0 +1,47 @@
+@startuml
+
+title Медикаменте
+
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+Person_Ext(patient, "Пациент")
+Person(administrator, "Администратор")
+
+System_Boundary(system, "Медикаменте") {
+    System_Boundary(web_layer, "Клиентский слой") {
+        System(patient_front, "Портал для клиентов", "React")
+        System(administrator_front, "Портал для ресепшн", "React")
+    }
+    System_Boundary(service_layer, "Сервисный слой") {
+        System(api_gateway, "API-Gateway")
+        System(crm, "CRM")
+        System(lab_api, "API для лаборатории")
+        System(payment, "Платежный шлюз")
+    }
+    System_Boundary(data_process_layer, "Слой обработки и хранения данных") {
+        System(data_tagging, "Тэгирование данных")
+        System(data_etl, "ETL")
+        System(data_lake, "Data lake")
+        System(analytic, "BI ML AI аналитика")
+    }
+}
+
+System_Ext(laboratory, "Лаборатория")
+System_Ext(bank, "Банк")
+
+Rel(patient, patient_front, "HTTPS")
+Rel(administrator, administrator_front, "HTTPS")
+Rel(web_layer, api_gateway, "REST")
+Rel(api_gateway, crm, "Данные пациента")
+Rel(api_gateway, lab_api, "Анализы и результаты")
+Rel(api_gateway, payment, "Оплата")
+Rel(payment, bank, "Проведение оплаты")
+BiRel(lab_api, laboratory, "отправка анализов/получение результатов")
+
+Rel(service_layer, data_process_layer, "Сырые данные для аналитики")
+Rel(data_tagging, data_etl, "Тэгированные данные")
+Rel(data_etl, data_lake, "Обработанные данные")
+Rel(data_lake, analytic, "Обработанные данные для аналитики")
+
+
+@enduml

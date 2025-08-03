@@ -1,0 +1,16 @@
+@startuml
+
+title Прием пациента
+
+actor Пациент as patient
+participant Ресепшен as reception
+database "Excel\n(Журнал записи пациентов)" as db_patients_appointment
+actor Доктор as doctor
+
+patient --> reception: Запись на прием
+reception --> db_patients_appointment: Запись пациента к специалисту
+note left of db_patients_appointment : RBAC\nАудит\n
+doctor --> db_patients_appointment: Просмотр и редактирование журнала
+note right of db_patients_appointment : RBAC\nАудит\n
+
+@enduml
