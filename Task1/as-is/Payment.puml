@@ -1,0 +1,16 @@
+@startuml
+
+title Оплата пациентом
+
+actor Пациент as patient
+participant Кассир as cashier
+participant ККМ as kkm
+database "1C: Бухгалтерия" as 1c
+actor Бухгалтер as accountant
+
+patient --> cashier: Данные о плательщике, оплата
+cashier --> kkm: Проведение оплаты
+kkm --> 1c: Сохранение информации об оплате
+accountant --> 1c: Процессинг платежей
+
+@enduml

@@ -1,0 +1,18 @@
+@startuml
+
+title Регистрация пациента
+
+actor Пациент as patient
+participant Ресепшен as reception
+database "Excel\n(список пациентов)" as db_patients_list
+database "Files\n(файлы пациентов)" as db_patients_folder
+database "Excel\n(запись пациентов)" as db_patients_appointment
+
+patient --> reception: Первичная регистрация
+reception --> db_patients_list: Регистрация пациента в системе
+patient --> reception: Заполнение подробной анкеты
+reception --> db_patients_folder: Сохранение файла с данными
+patient --> reception: Запись на прием
+reception --> db_patients_appointment: Запись пациента к специалисту
+
+@enduml
